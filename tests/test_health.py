@@ -7,7 +7,7 @@ def client():
         yield client
 
 @pytest.mark.parametrize("endpoint, expected_status", [("/health", 200),])
-def test_health_check(endpoint, expected_status):
+def test_health_check(client, endpoint, expected_status):
     response = client.get(endpoint)
     assert response.status_code == expected_status
     

@@ -20,8 +20,8 @@ pipeline {
               sh '''
                   rm -rf .venv
                   python3 -m venv .venv
-                  .venv/bin/python -m pip install --upgrade pip
-                  .venv/bin/python -m pip install -r requirements.txt
+                  .venv/bin/python3 -m pip install --upgrade pip
+                  .venv/bin/python3 -m pip install -r requirements.txt
               '''
             }
         }
@@ -30,7 +30,7 @@ pipeline {
             steps {
                 sh '''
                     mkdir -p reports
-                    .venv/bin/python -m pytest -v --junitxml=reports/junit.xml
+                    .venv/bin/python3 -m pytest -v --junitxml=reports/junit.xml
                 '''
             }
             post {
@@ -42,7 +42,7 @@ pipeline {
 
         stage('Package') {
             steps {
-                sh '.venv/bin/python -m zipfile -c "warehouse-app-${BUILD_NUMBER}.zip" app.py requirements.txt'
+                sh '.venv/bin/python3 -m zipfile -c "warehouse-app-${BUILD_NUMBER}.zip" app.py requirements.txt'
                 archiveArtifacts artifacts: "warehouse-app-${BUILD_NUMBER}.zip", fingerprint: true
             }
         }
